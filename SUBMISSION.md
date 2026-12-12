@@ -26,6 +26,13 @@ Live GenLayer proof (Studio Next, chain 61999):
 - Happy judge tx (continue/100): 0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9
 - Dispute judge tx (revoke/0): 0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68
 
+Live Base Sepolia proof (chain 84532, MetaMask ERC-7710):
+- MCT test token: 0xfbb2edbf50d0da02e7b7d7b10c983bf083736280
+- EIP-7702 upgrade principal: 0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385
+- Happy redeemDelegation (seller paid 8 MCT, principal 1000 -> 992): 0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09
+- Dispute disableDelegation: 0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456
+- Revoked redeem attempt (reverted on-chain, balances unchanged): 0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6
+
 Evidence links:
 - Repo: (fill after public push — hard stop until owner confirms)
 - Video: out/mandate-court-demo.mp4 (42s, three logos: Internet Court,
@@ -33,10 +40,7 @@ Evidence links:
 - Contract explorer: https://explorer-studio.genlayer.com/address/0x220096F85412C8dc1A7F22564289f34B87871f73
 
 Before submitting (owner checklist):
-1. Claim Base Sepolia faucet gas for principal
-   0x7dD6523216222374253D33097C62d28B3eb4e28B
-   (https://faucets.chain.link/base-sepolia).
-2. Agent runs scripts 01-03, appends EVM tx hashes to ONCHAIN_PROOF.md,
-   re-renders video with redeem/revert proof.
-3. Owner visually inspects video + UI, confirms public repo push.
-4. Owner submits from own Portal account before deadline.
+1. DONE — Base Sepolia gas claimed, scripts 01-03 executed live, EVM tx
+   hashes in ONCHAIN_PROOF.md, video re-rendered with redeem/revert proof.
+2. Owner visually inspects video + UI, confirms public repo push.
+3. Owner submits from own Portal account before deadline.

@@ -40,12 +40,14 @@ Full hashes, reasoning, and status: [ONCHAIN_PROOF.md](ONCHAIN_PROOF.md),
   [evidence/erc7710-environment.json](evidence/erc7710-environment.json).
 - Principal `0x7dD6523216222374253D33097C62d28B3eb4e28B`,
   agent `0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B`.
-- Scripts `01`–`03` execute setup → happy redeem → dispute
-  disable+revert end-to-end. At the time of this snapshot they are waiting
-  on one Base Sepolia faucet claim for gas (every programmatic faucet path
-  is captcha/login/mainnet-gated; details in
-  [evidence/faucet-gate.md](evidence/faucet-gate.md)). No step is mocked:
-  pending steps are labelled pending in the UI and video.
+- Scripts `01`–`03` executed setup → happy redeem → dispute
+  disable+revert end-to-end on Base Sepolia (13 Dec 2026). MCT token
+  `0xfbb2edbf50d0da02e7b7d7b10c983bf083736280`; happy redeem `0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09`
+  (principal 1000 → 992 MCT, seller 0 → 8 MCT); disableDelegation
+  `0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456`; revoked redeem attempt
+  `0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6` reverted on-chain
+  (balances unchanged). Full hashes in [ONCHAIN_PROOF.md](ONCHAIN_PROOF.md).
+  No step is mocked.
 
 ## Trust assumptions (stated honestly)
 

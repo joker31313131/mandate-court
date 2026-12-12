@@ -33,7 +33,7 @@ Agent reputation on-chain: judged 2, continued 1, revoked 1, average 50.
 Raw records: evidence/ic-deployment.json, evidence/ic-demo.json.
 Tx status recorded at ACCEPTED (decided), not waited to FINALIZED.
 
-## Base Sepolia ERC-7710 (chain 84532) — SCRIPTED, PENDING GAS FAUCET
+## Base Sepolia ERC-7710 (chain 84532) — LIVE, EXECUTED 13 Dec 2026
 
 Verified live environment (evidence/erc7710-environment.json):
 
@@ -44,17 +44,30 @@ Verified live environment (evidence/erc7710-environment.json):
 - TimestampEnforcer: `0x1046bb45C8d673d4ea75321280DB34899413c069`
 - Principal: `0x7dD6523216222374253D33097C62d28B3eb4e28B`
 - Agent: `0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B`
+- Seller: `0x000000000000000000000000000000000000dEaD`
+- MCT test token: `0xfbb2edbf50d0da02e7b7d7b10c983bf083736280`
 
-Execution scripts 01–03 are complete and syntax/API verified. They have
-not run yet because both wallets hold 0 Base Sepolia ETH and every
-programmatic faucet is captcha/login/mainnet-gated (full log:
-evidence/faucet-gate.md). One manual claim unlocks everything:
+### Setup
 
-1. https://faucets.chain.link/base-sepolia → paste principal address →
-   captcha + GitHub → 0.5 ETH (demo needs <0.01).
-2. Or https://faucet.quicknode.com/base/sepolia (bot check, no GitHub).
-3. Then: `node scripts/01_setup_7702.mjs && node scripts/02_happy_path.mjs
-   && node scripts/03_dispute_path.mjs` — tx hashes land in
-   evidence/evm-proof.json and get appended here.
+- Fund agent gas (0.002 ETH): `0xf8e724c59202c7fa7e8bf709dd8fbac87b60f4ff88579ec662835c23870b6de0` — https://sepolia.basescan.org/tx/0xf8e724c59202c7fa7e8bf709dd8fbac87b60f4ff88579ec662835c23870b6de0
+- Deploy MCT test token (1000 MCT to principal): `0x96e61a634fde672b1273b787f33f689daab4d61c7af6d6a50c91d2180bab4c15` — https://sepolia.basescan.org/tx/0x96e61a634fde672b1273b787f33f689daab4d61c7af6d6a50c91d2180bab4c15
+- EIP-7702 upgrade principal: `0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385` — https://sepolia.basescan.org/tx/0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385
+  Principal code after upgrade: `0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b` (delegation designator).
+  Note: a first upgrade attempt `0xba964888c5c96f2120fa77a3379ff2e160f351d04f5b326c4f4cc069eef8b02e`
+  silently did not set code because the authorization was signed without
+  `executor:"self"` (wrong nonce for a self-sent 7702 tx); fixed in script 01.
 
-No EVM tx hash is claimed until it exists.
+### Happy Path — redeemDelegation, seller paid 8 MCT
+
+- Redeem tx: `0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09` — https://sepolia.basescan.org/tx/0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09 (status success)
+- PRINCIPAL BALANCE: 1000 → 992 MCT
+- SELLER BALANCE: 0 → 8 MCT
+
+### Dispute Path — disableDelegation + redeem reverts
+
+- disableDelegation tx: `0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456` — https://sepolia.basescan.org/tx/0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456 (status success)
+- Agent redeem attempt after revoke: `0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6` — https://sepolia.basescan.org/tx/0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6 (status **reverted** on-chain)
+- PRINCIPAL BALANCE: 992 → 992 MCT (unchanged)
+- SELLER BALANCE: 8 → 8 MCT (unchanged, funds never moved)
+
+Raw records: evidence/evm-proof.json (signed delegations included).

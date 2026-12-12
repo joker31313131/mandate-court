@@ -62,8 +62,10 @@ const redeemCalldata = DelegationManager.encode.redeemDelegations({
 });
 let redeemHash, redeemStatus, revertReason = "";
 try {
+  // Explicit gas skips estimation so the revoked redeem lands on-chain and
+  // produces a public reverted receipt instead of failing locally.
   redeemHash = await agentWallet.sendTransaction({
-    to: smartAccount.environment.DelegationManager, data: redeemCalldata, chain,
+    to: smartAccount.environment.DelegationManager, data: redeemCalldata, chain, gas: 600000n,
   });
   const r = await waitTx(redeemHash, "agent redeem after revoke (expect revert)");
   redeemStatus = r.status;

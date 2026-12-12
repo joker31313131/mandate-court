@@ -1,0 +1,93 @@
+{
+  "chain": "Base Sepolia",
+  "chainId": 84532,
+  "principal": "0x7dD6523216222374253D33097C62d28B3eb4e28B",
+  "agent": "0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B",
+  "delegationManager": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+  "fundAgentTx": "0xf8e724c59202c7fa7e8bf709dd8fbac87b60f4ff88579ec662835c23870b6de0",
+  "token": "0xfbb2edbf50d0da02e7b7d7b10c983bf083736280",
+  "tokenDeployTx": "0x96e61a634fde672b1273b787f33f689daab4d61c7af6d6a50c91d2180bab4c15",
+  "upgrade7702Tx": "0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385",
+  "stateless7702Impl": "0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B",
+  "principalCode": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b",
+  "happy": {
+    "delegation": {
+      "delegate": "0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B",
+      "delegator": "0x7dD6523216222374253D33097C62d28B3eb4e28B",
+      "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "caveats": [
+        {
+          "enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F",
+          "terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "args": "0x00"
+        },
+        {
+          "enforcer": "0xf100b0819427117EcF76Ed94B358B1A5b5C6D2Fc",
+          "terms": "0xfbb2edbf50d0da02e7b7d7b10c983bf0837362800000000000000000000000000000000000000000000000008ac7230489e80000",
+          "args": "0x00"
+        },
+        {
+          "enforcer": "0x1046bb45C8d673d4ea75321280DB34899413c069",
+          "terms": "0x0000000000000000000000006b1dd5fd0000000000000000000000006b1de449",
+          "args": "0x00"
+        },
+        {
+          "enforcer": "0x04658B29F6b82ed55274221a06Fc97D318E25416",
+          "terms": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "args": "0x00"
+        }
+      ],
+      "salt": "0x00",
+      "signature": "0x837d823b555438abce0ab87690e9e177b46dfc3a554192b61c8c562a85e0ffd35fd9dd51abb6286d13ca17e6bb1ba70db8157d9e24e3e8927ec41778c5c4e54d1c"
+    },
+    "redeemTx": "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09",
+    "redeemStatus": "success",
+    "seller": "0x000000000000000000000000000000000000dEaD",
+    "amountMCT": "8",
+    "capMCT": "10",
+    "sellerBalanceBefore": "0",
+    "sellerBalanceAfter": "8",
+    "principalBalanceBefore": "1000",
+    "principalBalanceAfter": "992"
+  },
+  "dispute": {
+    "delegation": {
+      "delegate": "0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B",
+      "delegator": "0x7dD6523216222374253D33097C62d28B3eb4e28B",
+      "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "caveats": [
+        {
+          "enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F",
+          "terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "args": "0x00"
+        },
+        {
+          "enforcer": "0xf100b0819427117EcF76Ed94B358B1A5b5C6D2Fc",
+          "terms": "0xfbb2edbf50d0da02e7b7d7b10c983bf0837362800000000000000000000000000000000000000000000000008ac7230489e80000",
+          "args": "0x00"
+        },
+        {
+          "enforcer": "0x1046bb45C8d673d4ea75321280DB34899413c069",
+          "terms": "0x0000000000000000000000006b1dd60b0000000000000000000000006b1de457",
+          "args": "0x00"
+        },
+        {
+          "enforcer": "0x04658B29F6b82ed55274221a06Fc97D318E25416",
+          "terms": "0x0000000000000000000000000000000000000000000000000000000000000003",
+          "args": "0x00"
+        }
+      ],
+      "salt": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "signature": "0xb453e7bb2a01142298d417e5f0a8cac5674efb6db1d57161e8be8d20aa65a0be2d254379a5f9b05f6f2a717f4542de04325b62e9dba5db357c0eaf181792534b1b"
+    },
+    "disableTx": "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456",
+    "disableStatus": "success",
+    "redeemAttemptTx": "0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6",
+    "redeemStatus": "reverted",
+    "revertReason": "",
+    "sellerBalanceBefore": "8",
+    "sellerBalanceAfter": "8",
+    "principalBalanceBefore": "992",
+    "principalBalanceAfter": "992"
+  }
+}

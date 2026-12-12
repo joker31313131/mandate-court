@@ -39,6 +39,7 @@ const signedDelegation = { ...delegation, signature };
 console.log("delegation signed (cap 10 MCT, 3 calls, 1h)");
 
 const balBefore = await publicClient.readContract({ address: proof.token, abi: erc20Abi, functionName: "balanceOf", args: [seller] });
+const principalBefore = await publicClient.readContract({ address: proof.token, abi: erc20Abi, functionName: "balanceOf", args: [principal.address] });
 const callData = encodeFunctionData({ abi: erc20Abi, functionName: "transfer", args: [seller, parseUnits("8", 18)] });
 const execution = createExecution({ target: proof.token, callData });
 const redeemCalldata = DelegationManager.encode.redeemDelegations({
@@ -51,7 +52,9 @@ const hash = await agentWallet.sendTransaction({
 });
 const receipt = await waitTx(hash, "happy redeem 8 MCT to seller");
 const balAfter = await publicClient.readContract({ address: proof.token, abi: erc20Abi, functionName: "balanceOf", args: [seller] });
+const principalAfter = await publicClient.readContract({ address: proof.token, abi: erc20Abi, functionName: "balanceOf", args: [principal.address] });
 console.log(`seller MCT ${formatUnits(balBefore, 18)} -> ${formatUnits(balAfter, 18)}`);
+console.log(`principal MCT ${formatUnits(principalBefore, 18)} -> ${formatUnits(principalAfter, 18)}`);
 
 saveProof({
   happy: {
@@ -59,6 +62,7 @@ saveProof({
     redeemTx: hash, redeemStatus: receipt.status,
     seller, amountMCT: "8", capMCT: "10",
     sellerBalanceBefore: formatUnits(balBefore, 18), sellerBalanceAfter: formatUnits(balAfter, 18),
+    principalBalanceBefore: formatUnits(principalBefore, 18), principalBalanceAfter: formatUnits(principalAfter, 18),
   },
 });
 console.log("happy path done");

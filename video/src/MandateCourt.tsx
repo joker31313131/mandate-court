@@ -1,17 +1,20 @@
 import React from "react";
 import {
-  AbsoluteFill, Img, Sequence, interpolate, spring,
+  AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring,
   staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
 
 // Mandate Court demo — 1080x1920, 30fps, 42s (1260 frames).
 // Storyboard: hook 0-4 · mandate 4-10 · happy 10-20 · dispute 20-34 · proof 34-40 · outro 40-42
-// PREVIEW render: UI screenshot + placeholder txs, labelled "waiting for live proof".
-// Coordinator re-renders with real proof data (swap public/ui-preview.png + PROOF below).
+// FINAL render: real UI scroll recording (Playwright) + live tx proof on
+// GenLayer Studio Next AND Base Sepolia ERC-7710 (executed 13 Dec 2026).
 
 export const PROOF = {
-  happyTx: "0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9",
-  disputeTx: "0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68",
+  happyJudgeTx: "0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9",
+  disputeJudgeTx: "0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68",
+  happyRedeemTx: "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09",
+  disableTx: "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456",
+  revertTx: "0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6",
   courtAddress: "0x220096F85412C8dc1A7F22564289f34B87871f73",
 };
 
@@ -35,10 +38,10 @@ const Caption: React.FC<{children: React.ReactNode; color?: string}> = ({childre
   );
 };
 
-const PreviewChip: React.FC = () => (
+const LiveChip: React.FC = () => (
   <div style={{position: "absolute", top: 44, left: 0, right: 0, textAlign: "center",
-    fontFamily: FONT, fontSize: 27, fontWeight: 700, letterSpacing: 2, color: AMBER}}>
-    GENLAYER VERDICTS LIVE · BASE SEPOLIA PENDING GAS
+    fontFamily: FONT, fontSize: 27, fontWeight: 700, letterSpacing: 2, color: GREEN}}>
+    ● LIVE · GENLAYER + BASE SEPOLIA ERC-7710 EXECUTED
   </div>
 );
 
@@ -78,23 +81,18 @@ const Hook: React.FC = () => {
   );
 };
 
-const UiShot: React.FC<{fromY: number; toY: number}> = ({fromY, toY}) => {
-  const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
-  const y = interpolate(frame, [0, durationInFrames], [fromY, toY], {extrapolateRight: "clamp"});
-  const zoom = interpolate(frame, [0, durationInFrames], [1, 1.12], {extrapolateRight: "clamp"});
-  return (
-    <div style={{position: "absolute", top: 150, left: 60, right: 60, height: 1240,
-      overflow: "hidden", borderRadius: 28, border: `2px solid ${LINE}`}}>
-      <Img src={staticFile("ui-preview.png")}
-        style={{width: "100%", transform: `translateY(${y}px) scale(${zoom})`, transformOrigin: "top center"}} />
-    </div>
-  );
-};
+const UiShot: React.FC = () => (
+  <div style={{position: "absolute", top: 130, left: 24, right: 24, height: 1480,
+    overflow: "hidden", borderRadius: 28, border: `2px solid ${LINE}`, background: BG}}>
+    <OffthreadVideo src={staticFile("ui-scroll.webm")} muted
+      style={{width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center"}} />
+  </div>
+);
 
 const Mandate: React.FC = () => (
   <AbsoluteFill style={{background: BG}}>
-    <PreviewChip />
-    <UiShot fromY={0} toY={-180} />
+    <LiveChip />
+    <UiShot />
     <Caption>Bounded authority:<br />ERC-7710 delegation</Caption>
   </AbsoluteFill>
 );
@@ -131,13 +129,13 @@ const Verdict: React.FC<{decision: string; color: string; delay: number; sub: st
 
 const Happy: React.FC = () => (
   <AbsoluteFill style={{background: BG, padding: "150px 60px 0"}}>
-    <PreviewChip />
+    <LiveChip />
     <div style={{fontFamily: FONT, fontSize: 64, fontWeight: 900, color: GREEN, marginBottom: 36}}>Happy Path</div>
     <div style={{display: "flex", flexDirection: "column", gap: 24}}>
       <Step n={1} delay={0} color={GREEN} label="Agent does the work, submits evidence" />
       <Step n={2} delay={55} color={GREEN} label="Validators judge it against the mandate rubric" />
-      <Verdict decision="CONTINUE" color={GREEN} delay={120} sub="Score shown on-chain · consensus reached" />
-      <Step n={3} delay={185} color={GREEN} label="Agent redeems the delegation — seller gets paid" />
+      <Verdict decision="CONTINUE" color={GREEN} delay={120} sub="Score 100/100 · principal 1000 → 992 MCT · seller 0 → 8 MCT" />
+      <Step n={3} delay={185} color={GREEN} label="Agent redeems ERC-7710 delegation — seller paid 8 MCT (Base Sepolia)" />
     </div>
     <Caption color={GREEN}>Good work → mandate lives</Caption>
   </AbsoluteFill>
@@ -149,16 +147,16 @@ const Dispute: React.FC = () => {
     ? Math.sin(frame * 2.4) * interpolate(frame, [300, 330], [10, 0]) : 0;
   return (
     <AbsoluteFill style={{background: BG, padding: "150px 60px 0"}}>
-      <PreviewChip />
+      <LiveChip />
       <div style={{fontFamily: FONT, fontSize: 64, fontWeight: 900, color: RED, marginBottom: 36}}>Dispute Path</div>
       <div style={{display: "flex", flexDirection: "column", gap: 24, transform: `translateX(${shake}px)`}}>
         <Step n={1} delay={0} color={RED} label="Agent submits weak evidence" />
-        <Verdict decision="REVOKE" color={RED} delay={70} sub="Rubric failed · verdict relayed on-chain" />
+        <Verdict decision="REVOKE" color={RED} delay={70} sub="Score 0/100 · rubric failed · verdict relayed on-chain" />
         <Step n={2} delay={150} color={RED} label="Principal calls disableDelegation" />
-        <Step n={3} delay={225} color={RED} mark="✕" label="Agent tries to redeem — REVERTS" />
+        <Step n={3} delay={225} color={RED} mark="✕" label="Agent tries to redeem — REVERTS on-chain (Base Sepolia)" />
         <div style={{...fadeSlide(frame, fps, 300), textAlign: "center", fontFamily: FONT,
           fontSize: 44, fontWeight: 800, color: TEXT}}>
-          Funds never move. <span style={{color: GREEN}}>Principal keeps everything.</span>
+          Funds never move. <span style={{color: GREEN}}>Principal 992 → 992 MCT.</span>
         </div>
       </div>
       <Caption color={RED}>Bad work → court revokes the mandate</Caption>
@@ -178,13 +176,14 @@ const ProofScene: React.FC = () => {
   );
   return (
     <AbsoluteFill style={{background: BG, padding: "170px 60px 0"}}>
-      <PreviewChip />
+      <LiveChip />
       <div style={{fontFamily: FONT, fontSize: 64, fontWeight: 900, color: TEXT, marginBottom: 36}}>
         Every step, on-chain</div>
       <div style={{display: "flex", flexDirection: "column", gap: 24}}>
-        {row("HAPPY · JUDGE TX · CONTINUE 100 · STUDIO NEXT", PROOF.happyTx, 0, GREEN)}
-        {row("DISPUTE · JUDGE TX · REVOKE 0 · STUDIO NEXT", PROOF.disputeTx, 40, RED)}
-        {row("MANDATECOURT CONTRACT · STUDIO NEXT", PROOF.courtAddress, 80, ACCENT)}
+        {row("HAPPY · REDEEMDELEGATION · BASE SEPOLIA", PROOF.happyRedeemTx, 0, GREEN)}
+        {row("DISPUTE · DISABLEDELEGATION · BASE SEPOLIA", PROOF.disableTx, 35, RED)}
+        {row("DISPUTE · REDEEM REVERTED · BASE SEPOLIA", PROOF.revertTx, 70, RED)}
+        {row("JUDGE TXS · CONTINUE 100 / REVOKE 0 · STUDIO NEXT", PROOF.happyJudgeTx, 105, ACCENT)}
       </div>
       <Caption>Live on Base Sepolia +<br />GenLayer Studio Next</Caption>
     </AbsoluteFill>

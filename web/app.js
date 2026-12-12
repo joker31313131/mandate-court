@@ -31,11 +31,11 @@ const val = v => (v === null || v === undefined || v === "") ? "—" : esc(v);
 function render(d) {
   const live = d.status === "live";
   const banner = document.getElementById("banner");
-  banner.textContent = live ? "● LIVE ON-CHAIN PROOF" : (d.note || "WAITING FOR LIVE PROOF");
+  banner.textContent = live ? "● LIVE — GENLAYER VERDICTS + BASE SEPOLIA ERC-7710 EXECUTED" : (d.note || "WAITING FOR LIVE PROOF");
   banner.classList.toggle("live", live);
 
   const m = d.mandate || {};
-  const pillCls = m.status === "active" ? "active" : m.status === "revoked" ? "revoked" : "pending";
+  const pillCls = (m.status === "active" || m.status === "live") ? "active" : m.status === "revoked" ? "revoked" : "pending";
   document.getElementById("mandate-grid").innerHTML = [
     ["Standard", val(m.standard)],
     ["Scope", val(m.scope)],

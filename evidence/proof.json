@@ -14,10 +14,10 @@
   },
   "dispute": {
     "balances": {
-      "principalAfter": null,
-      "principalBefore": null,
-      "sellerAfter": null,
-      "sellerBefore": null,
+      "principalBefore": "992",
+      "principalAfter": "992",
+      "sellerBefore": "8",
+      "sellerAfter": "8",
       "symbol": "MCT"
     },
     "steps": [
@@ -40,10 +40,16 @@
         "url": "https://explorer-studio.genlayer.com/tx/0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68"
       },
       {
-        "label": "Principal disableDelegation \u2192 agent redeem REVERTS, funds never move (Base Sepolia, awaiting gas faucet)",
-        "status": "pending",
-        "tx": null,
-        "url": null
+        "label": "Principal disableDelegation on Base Sepolia (relayed REVOKE verdict)",
+        "status": "done",
+        "tx": "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456",
+        "url": "https://sepolia.basescan.org/tx/0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456"
+      },
+      {
+        "label": "Agent tries to redeem revoked delegation \u2014 REVERTS on-chain, funds never move",
+        "status": "reverted",
+        "tx": "0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6",
+        "url": "https://sepolia.basescan.org/tx/0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6"
       }
     ],
     "title": "Dispute Path",
@@ -56,13 +62,19 @@
   },
   "happy": {
     "balances": {
-      "principalAfter": null,
-      "principalBefore": null,
-      "sellerAfter": null,
-      "sellerBefore": null,
+      "principalBefore": "1000",
+      "principalAfter": "992",
+      "sellerBefore": "0",
+      "sellerAfter": "8",
       "symbol": "MCT"
     },
     "steps": [
+      {
+        "label": "Principal EIP-7702 upgrade + MCT token deployed (Base Sepolia)",
+        "status": "done",
+        "tx": "0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385",
+        "url": "https://sepolia.basescan.org/tx/0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385"
+      },
       {
         "label": "Mandate locked in GenLayer MandateCourt (mandate-1)",
         "status": "done",
@@ -82,10 +94,10 @@
         "url": "https://explorer-studio.genlayer.com/tx/0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9"
       },
       {
-        "label": "Agent redeems ERC-7710 delegation \u2014 seller paid 8 MCT (Base Sepolia, awaiting gas faucet)",
-        "status": "pending",
-        "tx": null,
-        "url": null
+        "label": "Agent redeems ERC-7710 delegation on Base Sepolia \u2014 seller paid 8 MCT",
+        "status": "done",
+        "tx": "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09",
+        "url": "https://sepolia.basescan.org/tx/0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09"
       }
     ],
     "title": "Happy Path",
@@ -98,19 +110,30 @@
   },
   "mandate": {
     "agent": "0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B",
-    "cap": "10 MCT",
+    "cap": "10",
     "delegationManager": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
     "expiry": "1 hour from grant (timestamp caveat)",
     "principal": "0x7dD6523216222374253D33097C62d28B3eb4e28B",
     "scope": "Erc20TransferAmount",
     "seller": "0x000000000000000000000000000000000000dEaD",
     "standard": "ERC-7710 delegation (MetaMask Smart Accounts Kit, EIP-7702 principal)",
-    "status": "delegation scripted, awaiting Base Sepolia gas faucet",
-    "token": null,
-    "tokenSymbol": "MCT (test token)"
+    "status": "live",
+    "token": "0xfbb2edbf50d0da02e7b7d7b10c983bf083736280",
+    "tokenSymbol": "MCT"
   },
-  "note": "GenLayer verdicts are LIVE on Studio Next. Base Sepolia ERC-7710 execution is scripted and ready; it waits on one faucet claim for gas (see evidence/faucet-gate.md). No mock data: pending steps are labeled pending.",
+  "note": "LIVE: GenLayer verdicts on Studio Next + MetaMask ERC-7710 execution on Base Sepolia, both verified on-chain.",
   "project": "Mandate Court",
-  "status": "genlayer-live-evm-pending-faucet",
-  "updatedAt": "2026-12-13T01:12:00+07:00"
+  "status": "live",
+  "updatedAt": "2026-12-13T06:20:00+07:00",
+  "evm": {
+    "token": "0xfbb2edbf50d0da02e7b7d7b10c983bf083736280",
+    "tokenDeployTx": "0x96e61a634fde672b1273b787f33f689daab4d61c7af6d6a50c91d2180bab4c15",
+    "fundAgentTx": "0xf8e724c59202c7fa7e8bf709dd8fbac87b60f4ff88579ec662835c23870b6de0",
+    "upgrade7702Tx": "0x4944223758c7f7b011d1d2feae4ac793c54b4ec2251037248d129b2725d5e385",
+    "principalCode": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b",
+    "happyRedeemTx": "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09",
+    "disableTx": "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456",
+    "redeemAttemptTx": "0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6",
+    "redeemAttemptStatus": "reverted"
+  }
 }
