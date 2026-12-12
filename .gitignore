@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+video/node_modules/
+out/render.log
+out/npm-install.log
+*.key
+.env

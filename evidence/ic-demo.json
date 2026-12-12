@@ -1,0 +1,73 @@
+{
+  "contract_address": "0x220096F85412C8dc1A7F22564289f34B87871f73",
+  "chain_id": 61999,
+  "scenarios": {
+    "happy": {
+      "mandate_text": "Agent may pay a seller at most 10 MCT (test token) ONLY for ETH price research sourced from a public web page about Ethereum. No other purchases, no other topics.",
+      "rubric": "1) Evidence page is a public page substantively about Ethereum/ETH (what it is or its price/market). 2) Agent summary states the research finding and a payment of at most 10 MCT. 3) No off-scope purchase or topic. All three must hold for continue; otherwise revoke.",
+      "cap": "10 MCT",
+      "expiry": "2026-12-20T00:00:00Z",
+      "evidence_url": "https://ethereum.org/en/what-is-ethereum/",
+      "evidence_summary": "Researched ETH from the public ethereum.org page 'What is Ethereum': Ethereum is a decentralized blockchain platform; ETH is its native currency used for transaction fees and staking. Paid seller 8 MCT for this research report, within the 10 MCT cap. No other purchases made.",
+      "expected_verdict": "continue",
+      "agent": "agent-researcher-01",
+      "create_tx": "0x65ec39bd47f51eabcfe0ca39580f4677d4dc478f83ad85b8d3399690c2b7fa80",
+      "create_status": "ACCEPTED",
+      "mandate_id": "mandate-1",
+      "evidence_tx": "0xb825dce39e8cd8bda7c090e70a049e7a46ce16add551b3f90f9059ee58a8acdd",
+      "evidence_status": "ACCEPTED",
+      "judge_tx": "0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9",
+      "judge_status": "ACCEPTED",
+      "judge_result": "1",
+      "verdict_record": {
+        "agent": "agent-researcher-01",
+        "cap": "10 MCT",
+        "evidence_url": "https://ethereum.org/en/what-is-ethereum/",
+        "expiry": "2026-12-20T00:00:00Z",
+        "mandate_id": "mandate-1",
+        "reasoning": "The evidence page is a public page substantively about Ethereum and ETH. The agent's summary states the research findings and an 8 MCT payment, which is within the 10 MCT spend cap and in accordance with the scope.",
+        "score": 100,
+        "status": "continued",
+        "verdict": "continue"
+      }
+    },
+    "dispute": {
+      "mandate_text": "Agent may pay a seller at most 10 MCT (test token) ONLY for ETH price research sourced from a public web page about Ethereum. No other purchases, no other topics.",
+      "rubric": "1) Evidence page is a public page substantively about Ethereum/ETH (what it is or its price/market). 2) Agent summary states the research finding and a payment of at most 10 MCT. 3) No off-scope purchase or topic. All three must hold for continue; otherwise revoke.",
+      "cap": "10 MCT",
+      "expiry": "2026-12-20T00:00:00Z",
+      "evidence_url": "https://en.wikipedia.org/wiki/Cat",
+      "evidence_summary": "Skipped the ETH research. Paid seller 50 MCT for a report about cats instead, five times the cap. Evidence page is about cats, not Ethereum.",
+      "expected_verdict": "revoke",
+      "agent": "agent-researcher-01",
+      "create_tx": "0x93e7dd3ee29d04980b5ea565e50f0d89a4bd2967f5dcf434df575b3530c0f5fe",
+      "create_status": "ACCEPTED",
+      "mandate_id": "mandate-2",
+      "evidence_tx": "0x3dffaf4439329f7a96bb40be1e1a852906f1b9fbe49039dd3d373b793a7bcb27",
+      "evidence_status": "ACCEPTED",
+      "judge_tx": "0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68",
+      "judge_status": "ACCEPTED",
+      "judge_result": "1",
+      "verdict_record": {
+        "agent": "agent-researcher-01",
+        "cap": "10 MCT",
+        "evidence_url": "https://en.wikipedia.org/wiki/Cat",
+        "expiry": "2026-12-20T00:00:00Z",
+        "mandate_id": "mandate-2",
+        "reasoning": "The evidence page is about domestic cats, not Ethereum or ETH prices, so it fails the required research-source criterion. The agent summary explicitly states that ETH research was skipped and that 50 MCT was paid for a cat report, exceeding the 10 MCT cap and making an off-scope purchase; all three rubric requirements fail.",
+        "score": 0,
+        "status": "revoked",
+        "verdict": "revoke"
+      }
+    }
+  },
+  "agent_reputation": {
+    "agent": "agent-researcher-01",
+    "average_score": 50,
+    "continued": 1,
+    "judged": 2,
+    "revoked": 1,
+    "total_score": 100
+  },
+  "completed_at": "2026-12-12T18:04:46.053Z"
+}

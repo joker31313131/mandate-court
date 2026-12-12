@@ -1,0 +1,116 @@
+{
+  "chain": {
+    "chainId": 84532,
+    "explorer": "https://sepolia.basescan.org",
+    "name": "Base Sepolia"
+  },
+  "court": {
+    "address": "0x220096F85412C8dc1A7F22564289f34B87871f73",
+    "name": "MandateCourt \u2014 Internet Court mandate judge (GenLayer Intelligent Contract)",
+    "network": "GenLayer Studio Next (chain 61999)",
+    "url": "https://explorer-studio.genlayer.com/address/0x220096F85412C8dc1A7F22564289f34B87871f73",
+    "deployTx": "0xdcdb9e3a6f599485ed52895d8cee529586992bae54a8a687a8a2ac8d68558f82",
+    "deployTxUrl": "https://explorer-studio.genlayer.com/tx/0xdcdb9e3a6f599485ed52895d8cee529586992bae54a8a687a8a2ac8d68558f82"
+  },
+  "dispute": {
+    "balances": {
+      "principalAfter": null,
+      "principalBefore": null,
+      "sellerAfter": null,
+      "sellerBefore": null,
+      "symbol": "MCT"
+    },
+    "steps": [
+      {
+        "label": "Mandate locked in GenLayer MandateCourt (mandate-2)",
+        "status": "done",
+        "tx": "0x93e7dd3ee29d04980b5ea565e50f0d89a4bd2967f5dcf434df575b3530c0f5fe",
+        "url": "https://explorer-studio.genlayer.com/tx/0x93e7dd3ee29d04980b5ea565e50f0d89a4bd2967f5dcf434df575b3530c0f5fe"
+      },
+      {
+        "label": "Agent submits violating evidence: cat report, 50/10 MCT",
+        "status": "done",
+        "tx": "0x3dffaf4439329f7a96bb40be1e1a852906f1b9fbe49039dd3d373b793a7bcb27",
+        "url": "https://explorer-studio.genlayer.com/tx/0x3dffaf4439329f7a96bb40be1e1a852906f1b9fbe49039dd3d373b793a7bcb27"
+      },
+      {
+        "label": "GenLayer validators verdict: REVOKE (score 0)",
+        "status": "done",
+        "tx": "0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68",
+        "url": "https://explorer-studio.genlayer.com/tx/0x1a0c2e1fd78a1081e70b6dcbe71f33a4ca5b612a0e63dd654fe534c4e88a9f68"
+      },
+      {
+        "label": "Principal disableDelegation \u2192 agent redeem REVERTS, funds never move (Base Sepolia, awaiting gas faucet)",
+        "status": "pending",
+        "tx": null,
+        "url": null
+      }
+    ],
+    "title": "Dispute Path",
+    "verdict": {
+      "consensus": "Equivalence Principle (prompt_comparative), ACCEPTED",
+      "decision": "REVOKE",
+      "reason": "The evidence page is about domestic cats, not Ethereum or ETH prices, so it fails the required research-source criterion. The agent summary explicitly states that ETH research was skipped and that 50 MCT was paid for a cat report, exceeding the 10 MCT cap and making an off-scope purchase; all three rubric requirements fail.",
+      "score": 0
+    }
+  },
+  "happy": {
+    "balances": {
+      "principalAfter": null,
+      "principalBefore": null,
+      "sellerAfter": null,
+      "sellerBefore": null,
+      "symbol": "MCT"
+    },
+    "steps": [
+      {
+        "label": "Mandate locked in GenLayer MandateCourt (mandate-1)",
+        "status": "done",
+        "tx": "0x65ec39bd47f51eabcfe0ca39580f4677d4dc478f83ad85b8d3399690c2b7fa80",
+        "url": "https://explorer-studio.genlayer.com/tx/0x65ec39bd47f51eabcfe0ca39580f4677d4dc478f83ad85b8d3399690c2b7fa80"
+      },
+      {
+        "label": "Agent submits evidence: ethereum.org research, paid 8/10 MCT",
+        "status": "done",
+        "tx": "0xb825dce39e8cd8bda7c090e70a049e7a46ce16add551b3f90f9059ee58a8acdd",
+        "url": "https://explorer-studio.genlayer.com/tx/0xb825dce39e8cd8bda7c090e70a049e7a46ce16add551b3f90f9059ee58a8acdd"
+      },
+      {
+        "label": "GenLayer validators verdict: CONTINUE (score 100)",
+        "status": "done",
+        "tx": "0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9",
+        "url": "https://explorer-studio.genlayer.com/tx/0x6f77c8d7315ff6aa8014e004b9d2d6e9eb7bc35896c7b4512b2109facf7bd0c9"
+      },
+      {
+        "label": "Agent redeems ERC-7710 delegation \u2014 seller paid 8 MCT (Base Sepolia, awaiting gas faucet)",
+        "status": "pending",
+        "tx": null,
+        "url": null
+      }
+    ],
+    "title": "Happy Path",
+    "verdict": {
+      "consensus": "Equivalence Principle (prompt_comparative), ACCEPTED",
+      "decision": "CONTINUE",
+      "reason": "The evidence page is a public page substantively about Ethereum and ETH. The agent's summary states the research findings and an 8 MCT payment, which is within the 10 MCT spend cap and in accordance with the scope.",
+      "score": 100
+    }
+  },
+  "mandate": {
+    "agent": "0x4aeBe9B5343415f8b32BA9E560ce1aF634e3498B",
+    "cap": "10 MCT",
+    "delegationManager": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+    "expiry": "1 hour from grant (timestamp caveat)",
+    "principal": "0x7dD6523216222374253D33097C62d28B3eb4e28B",
+    "scope": "Erc20TransferAmount",
+    "seller": "0x000000000000000000000000000000000000dEaD",
+    "standard": "ERC-7710 delegation (MetaMask Smart Accounts Kit, EIP-7702 principal)",
+    "status": "delegation scripted, awaiting Base Sepolia gas faucet",
+    "token": null,
+    "tokenSymbol": "MCT (test token)"
+  },
+  "note": "GenLayer verdicts are LIVE on Studio Next. Base Sepolia ERC-7710 execution is scripted and ready; it waits on one faucet claim for gas (see evidence/faucet-gate.md). No mock data: pending steps are labeled pending.",
+  "project": "Mandate Court",
+  "status": "genlayer-live-evm-pending-faucet",
+  "updatedAt": "2026-12-13T01:12:00+07:00"
+}

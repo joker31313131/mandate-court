@@ -1,0 +1,14 @@
+{
+  "name": "mandate-court-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render": "remotion render MandateCourt ../out/mandate-court-demo.mp4 --license-key=free-license --is-production=false"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  }
+}
