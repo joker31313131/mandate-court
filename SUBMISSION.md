@@ -34,7 +34,8 @@ Live Base Sepolia proof (chain 84532, MetaMask ERC-7710):
 - Revoked redeem attempt (reverted on-chain, balances unchanged): 0x02da5428f873ccf7f0a58f2436ced4485698fbd15481d7aa36e40b90d0e16db6
 
 Evidence links:
-- Repo: (fill after public push — hard stop until owner confirms)
+- Repo: https://github.com/joker31313131/mandate-court
+- Live demo UI: https://joker31313131.github.io/mandate-court/
 - Video: out/mandate-court-demo.mp4 (42s, three logos: Internet Court,
   GenLayer, MetaMask) — upload and paste link here
 - Contract explorer: https://explorer-studio.genlayer.com/address/0x220096F85412C8dc1A7F22564289f34B87871f73
@@ -42,5 +43,5 @@ Evidence links:
 Before submitting (owner checklist):
 1. DONE — Base Sepolia gas claimed, scripts 01-03 executed live, EVM tx
    hashes in ONCHAIN_PROOF.md, video re-rendered with redeem/revert proof.
-2. Owner visually inspects video + UI, confirms public repo push.
+2. DONE — owner visually inspected video (passed), repo pushed public, live demo deployed.
 3. Owner submits from own Portal account before deadline.
