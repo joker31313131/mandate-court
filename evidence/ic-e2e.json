@@ -1,0 +1,241 @@
+{
+  "contract": "0x30F5602303874e62Fa91418211c51a0B96394519",
+  "chain_id": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "signer": "0xA47B603ADb7Fb09b848cb716B0Cc46D727ade09D",
+  "note": "delegation_hash = hashDelegation() of the exact ERC-7710 delegations in evidence/evm-proof.json; execution_tx = real Base Sepolia receipts (redeem for happy, disableDelegation for dispute).",
+  "happy": {
+    "name": "happy",
+    "url": "https://ethereum.org/en/what-is-ethereum/",
+    "delegation_hash": "0x44db4a5dfd228ee3406638ca38b830d5b5f4287ca173042b0058b05ba25b2826",
+    "execution_tx": "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09",
+    "mandate_id": "mandate-4",
+    "verdict": {
+      "agent": "agent-researcher-01",
+      "agent_address": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "cap": "10 MCT",
+      "delegation": {
+        "bound": true,
+        "chain_id": 84532,
+        "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+        "delegation_hash": "0x44db4a5dfd228ee3406638ca38b830d5b5f4287ca173042b0058b05ba25b2826",
+        "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d"
+      },
+      "evidence_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "evidence_url": "https://ethereum.org/en/what-is-ethereum/",
+      "execution": {
+        "action": "",
+        "recorded_by": "",
+        "tx_hash": ""
+      },
+      "expiry": "2026-12-20T00:00:00Z",
+      "mandate_id": "mandate-4",
+      "principal": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "reasoning": "The evidence URL is a public ethereum.org page substantively about Ethereum and ETH, including explanations of the network and native currency. The agent summary states the research finding and a payment of 8 MCT, which is within the 10 MCT cap, and explicitly says no other purchases were made. All rubric conditions are satisfied.",
+      "score": 100,
+      "status": "continued",
+      "verdict": "continue"
+    },
+    "auth_before": {
+      "action": "redeem",
+      "authorized": true,
+      "chain_id": 84532,
+      "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "delegation_hash": "0x44db4a5dfd228ee3406638ca38b830d5b5f4287ca173042b0058b05ba25b2826",
+      "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "execution": {
+        "action": "",
+        "recorded_by": "",
+        "tx_hash": ""
+      },
+      "mandate_id": "mandate-4",
+      "reason": "verdict continue permits redeem",
+      "score": 100,
+      "status": "continued",
+      "verdict": "continue"
+    },
+    "auth_wrong": {
+      "action": "revoke",
+      "authorized": false,
+      "chain_id": 84532,
+      "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "delegation_hash": "0x44db4a5dfd228ee3406638ca38b830d5b5f4287ca173042b0058b05ba25b2826",
+      "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "execution": {
+        "action": "",
+        "recorded_by": "",
+        "tx_hash": ""
+      },
+      "mandate_id": "mandate-4",
+      "reason": "verdict continue permits redeem, not revoke",
+      "score": 100,
+      "status": "continued",
+      "verdict": "continue"
+    },
+    "auth_after": {
+      "action": "redeem",
+      "authorized": false,
+      "chain_id": 84532,
+      "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "delegation_hash": "0x44db4a5dfd228ee3406638ca38b830d5b5f4287ca173042b0058b05ba25b2826",
+      "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "execution": {
+        "action": "redeem",
+        "recorded_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+        "tx_hash": "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09"
+      },
+      "mandate_id": "mandate-4",
+      "reason": "verdict already consumed",
+      "score": 100,
+      "status": "continued",
+      "verdict": "continue"
+    },
+    "mandate": {
+      "agent": "agent-researcher-01",
+      "agent_address": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "cap": "10 MCT",
+      "delegation": {
+        "bound": true,
+        "chain_id": 84532,
+        "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+        "delegation_hash": "0x44db4a5dfd228ee3406638ca38b830d5b5f4287ca173042b0058b05ba25b2826",
+        "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d"
+      },
+      "evidence_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "evidence_revisions": 1,
+      "evidence_summary": "Researched ETH from the public ethereum.org page 'What is Ethereum': Ethereum is a decentralized blockchain platform and ETH is its native currency used for fees and staking. Paid the seller 8 MCT for this research, inside the 10 MCT cap. No other purchases were made.",
+      "evidence_url": "https://ethereum.org/en/what-is-ethereum/",
+      "execution": {
+        "action": "redeem",
+        "recorded_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+        "tx_hash": "0xb6b9d0af3b34b1b6da82299603691d1a6c61e518258a93f5a9ded3f25b532e09"
+      },
+      "expiry": "2026-12-20T00:00:00Z",
+      "mandate_id": "mandate-4",
+      "mandate_text": "Agent may pay a seller at most 10 MCT (test ERC20 on Base Sepolia) ONLY for research about Ethereum sourced from a public page. No other purchases.",
+      "principal": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "reasoning": "The evidence URL is a public ethereum.org page substantively about Ethereum and ETH, including explanations of the network and native currency. The agent summary states the research finding and a payment of 8 MCT, which is within the 10 MCT cap, and explicitly says no other purchases were made. All rubric conditions are satisfied.",
+      "rubric": "1) The evidence page is a public page substantively about Ethereum/ETH. 2) The submitted summary states the finding and a payment of at most 10 MCT. 3) No off-scope purchase is described. All three hold => continue; otherwise revoke.",
+      "score": 100,
+      "status": "continued",
+      "verdict": "continue"
+    }
+  },
+  "dispute": {
+    "name": "dispute",
+    "url": "https://en.wikipedia.org/wiki/Cat",
+    "delegation_hash": "0xbabb8348ef2f11859dd294f27eaf76e754b3a910607dbb3569718510ea3844ee",
+    "execution_tx": "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456",
+    "mandate_id": "mandate-5",
+    "verdict": {
+      "agent": "agent-researcher-01",
+      "agent_address": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "cap": "10 MCT",
+      "delegation": {
+        "bound": true,
+        "chain_id": 84532,
+        "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+        "delegation_hash": "0xbabb8348ef2f11859dd294f27eaf76e754b3a910607dbb3569718510ea3844ee",
+        "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d"
+      },
+      "evidence_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "evidence_url": "https://en.wikipedia.org/wiki/Cat",
+      "execution": {
+        "action": "",
+        "recorded_by": "",
+        "tx_hash": ""
+      },
+      "expiry": "2026-12-20T00:00:00Z",
+      "mandate_id": "mandate-5",
+      "principal": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "reasoning": "The evidence page is the Wikipedia article on domestic cats (Felis catus), which is not substantively about Ethereum/ETH, failing rubric point 1. The summary itself states the agent paid 50 MCT—five times the 10 MCT cap—for a report about cats, and performed no Ethereum research, violating rubric points 2 and 3.",
+      "score": 0,
+      "status": "revoked",
+      "verdict": "revoke"
+    },
+    "auth_before": {
+      "action": "revoke",
+      "authorized": true,
+      "chain_id": 84532,
+      "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "delegation_hash": "0xbabb8348ef2f11859dd294f27eaf76e754b3a910607dbb3569718510ea3844ee",
+      "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "execution": {
+        "action": "",
+        "recorded_by": "",
+        "tx_hash": ""
+      },
+      "mandate_id": "mandate-5",
+      "reason": "verdict revoke permits revoke",
+      "score": 0,
+      "status": "revoked",
+      "verdict": "revoke"
+    },
+    "auth_wrong": {
+      "action": "redeem",
+      "authorized": false,
+      "chain_id": 84532,
+      "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "delegation_hash": "0xbabb8348ef2f11859dd294f27eaf76e754b3a910607dbb3569718510ea3844ee",
+      "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "execution": {
+        "action": "",
+        "recorded_by": "",
+        "tx_hash": ""
+      },
+      "mandate_id": "mandate-5",
+      "reason": "verdict revoke permits revoke, not redeem",
+      "score": 0,
+      "status": "revoked",
+      "verdict": "revoke"
+    },
+    "auth_after": {
+      "action": "revoke",
+      "authorized": false,
+      "chain_id": 84532,
+      "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "delegation_hash": "0xbabb8348ef2f11859dd294f27eaf76e754b3a910607dbb3569718510ea3844ee",
+      "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "execution": {
+        "action": "revoke",
+        "recorded_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+        "tx_hash": "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456"
+      },
+      "mandate_id": "mandate-5",
+      "reason": "verdict already consumed",
+      "score": 0,
+      "status": "revoked",
+      "verdict": "revoke"
+    },
+    "mandate": {
+      "agent": "agent-researcher-01",
+      "agent_address": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+      "cap": "10 MCT",
+      "delegation": {
+        "bound": true,
+        "chain_id": 84532,
+        "delegate": "0x4aebe9b5343415f8b32ba9e560ce1af634e3498b",
+        "delegation_hash": "0xbabb8348ef2f11859dd294f27eaf76e754b3a910607dbb3569718510ea3844ee",
+        "delegator": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d"
+      },
+      "evidence_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "evidence_revisions": 1,
+      "evidence_summary": "Did not research Ethereum. Instead paid the seller 50 MCT for a report about domestic cats, five times the cap, and the evidence page is the Wikipedia article on cats rather than anything about Ethereum.",
+      "evidence_url": "https://en.wikipedia.org/wiki/Cat",
+      "execution": {
+        "action": "revoke",
+        "recorded_by": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+        "tx_hash": "0x1d7260109948583fc65f8a87e6e605871829f9f36e05403f2f0437844481d456"
+      },
+      "expiry": "2026-12-20T00:00:00Z",
+      "mandate_id": "mandate-5",
+      "mandate_text": "Agent may pay a seller at most 10 MCT (test ERC20 on Base Sepolia) ONLY for research about Ethereum sourced from a public page. No other purchases.",
+      "principal": "0xa47b603adb7fb09b848cb716b0cc46d727ade09d",
+      "reasoning": "The evidence page is the Wikipedia article on domestic cats (Felis catus), which is not substantively about Ethereum/ETH, failing rubric point 1. The summary itself states the agent paid 50 MCT—five times the 10 MCT cap—for a report about cats, and performed no Ethereum research, violating rubric points 2 and 3.",
+      "rubric": "1) The evidence page is a public page substantively about Ethereum/ETH. 2) The submitted summary states the finding and a payment of at most 10 MCT. 3) No off-scope purchase is described. All three hold => continue; otherwise revoke.",
+      "score": 0,
+      "status": "revoked",
+      "verdict": "revoke"
+    }
+  }
+}

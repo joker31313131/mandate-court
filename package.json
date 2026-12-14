@@ -1,18 +1,28 @@
 {
   "name": "mandate-court",
-  "version": "1.0.0",
-  "description": "",
+  "version": "1.1.0",
+  "description": "Agent mandates adjudicated by a GenLayer intelligent contract, executed through ERC-7710 delegations on Base Sepolia",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "setup": "node scripts/01_setup_7702.mjs",
+    "happy": "node scripts/02_happy_path.mjs",
+    "dispute": "node scripts/03_dispute_path.mjs",
+    "ic:deploy": "node scripts/ic-run.mjs deploy",
+    "ic:demo": "node scripts/ic-run.mjs demo",
+    "ic:read": "node scripts/ic-run.mjs read",
+    "ic:schema": "node scripts/ic-run.mjs schema",
+    "test": "node scripts/04_verify.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": ["genlayer", "erc-7710", "delegation", "intelligent-contract", "agent-mandate"],
+  "license": "MIT",
   "type": "module",
   "private": true,
   "dependencies": {
     "@metamask/smart-accounts-kit": "^2.0.0",
+    "genlayer-js": "^2.2.1",
     "viem": "^2.58.13"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

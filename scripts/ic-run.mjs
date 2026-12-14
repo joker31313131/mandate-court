@@ -1,29 +1,34 @@
-// MandateCourt IC runner — Studio Next (studionet, chain 61999) only.
-// Usage: node scripts/ic-run.mjs deploy|demo|read
-// Signer key is read at runtime from ~/workspace/tools/genlayer-portal/wallet2-key
-// and is never printed or written anywhere.
+// MandateCourt IC runner — GenLayer (studionet by default).
+// Usage: node scripts/ic-run.mjs schema|deploy|demo|read
+//
+// Everything is configuration, not a checked-in author path:
+//   GENLAYER_CHAIN        studionet | testnetAsimov | testnetBradbury
+//   GENLAYER_KEY_FILE     file holding the hex signer key (default
+//                         ~/.mandate-court/keys/principal.key)
+//   MANDATE_COURT_ADDRESS deployed contract (or evidence/ic-deployment.json)
+// The key is read at runtime, used to sign, and never printed or written.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { homedir } from "node:os";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import {
+  root, glChain, glDeployment, glWriter,
+} from "./lib.mjs";
 
-const SDK = "/home/hatch/workspace/tools/genlayer-portal/sdk/node_modules/genlayer-js/dist/index.js";
-const CHAINS = "/home/hatch/workspace/tools/genlayer-portal/sdk/node_modules/genlayer-js/dist/chains/index.js";
-const { createClient, createAccount } = await import(SDK);
-const { studionet } = await import(CHAINS);
-
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const code = readFileSync(join(root, "contracts/mandate_judge.py"), "utf8");
-let key = readFileSync(join(homedir(), "workspace/tools/genlayer-portal/wallet2-key"), "utf8").trim();
-if (!key.startsWith("0x")) key = "0x" + key;
-const account = createAccount(key);
-key = null;
-const client = createClient({ chain: studionet, account });
-console.log("signer", account.address, "chain", studionet.id, studionet.rpcUrls.default.http[0]);
+const { client, account } = glWriter(process.env.GENLAYER_SIGNER || "principal");
+console.log(
+  "signer", account.address,
+  "chain", glChain.id,
+  glChain.rpcUrls?.default?.http?.[0] ?? "",
+);
 
-const json = (o) => JSON.stringify(o, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2);
+const json = (o) =>
+  JSON.stringify(o, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2);
 const save = (name, o) => writeFileSync(join(root, "evidence", name), json(o) + "\n");
 const load = (name) => JSON.parse(readFileSync(join(root, "evidence", name), "utf8"));
+const loadOr = (name) => {
+  const p = join(root, "evidence", name);
+  return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
+};
 
 async function waitTx(hash, label) {
   console.log(label, "tx", hash, "waiting decided...");
@@ -63,9 +68,9 @@ if (mode === "schema") {
   console.log("contract address candidate", address);
   save("ic-deployment.json", {
     contract: "MandateCourt",
-    network: "GenLayer Studio Next (studionet)",
-    chain_id: 61999,
-    rpc: "https://studio.genlayer.com/api",
+    network: `GenLayer ${process.env.GENLAYER_CHAIN || "studionet"}`,
+    chain_id: Number(glChain.id),
+    rpc: glChain.rpcUrls?.default?.http?.[0] ?? "",
     address,
     deploy_tx: hash,
     deploy_status: tx.statusName ?? String(tx.status),
@@ -78,12 +83,11 @@ if (mode === "schema") {
   });
   console.log("saved evidence/ic-deployment.json");
 } else if (mode === "demo") {
-  const dep = load("ic-deployment.json");
-  const address = dep.address;
-  if (!address) throw new Error("no address in ic-deployment.json");
+  const { address } = glDeployment();
+  if (!address) throw new Error("no contract address: set MANDATE_COURT_ADDRESS");
   const out = existsSync(join(root, "evidence/ic-demo.json"))
     ? load("ic-demo.json")
-    : { contract_address: address, chain_id: 61999, scenarios: {} };
+    : { contract_address: address, chain_id: Number(glChain.id), scenarios: {} };
   save("ic-demo.json", out);
 
   const AGENT = "agent-researcher-01";
@@ -119,7 +123,7 @@ if (mode === "schema") {
     out.scenarios[name] = rec;
     if (!rec.create_tx) {
       const r = await write(address, "create_mandate",
-        [s.mandate_text, s.rubric, AGENT, s.cap, s.expiry], name + ":create_mandate");
+        [s.mandate_text, s.rubric, AGENT, account.address, s.cap, s.expiry], name + ":create_mandate");
       rec.create_tx = r.hash;
       rec.create_status = r.tx.statusName ?? String(r.tx.status);
       save("ic-demo.json", out);
@@ -129,6 +133,23 @@ if (mode === "schema") {
       rec.mandate_id = "mandate-" + count.toString();
       console.log(name, "mandate_id", rec.mandate_id);
       save("ic-demo.json", out);
+    }
+    // Bind the verdict to the exact ERC-7710 delegation recorded by 01..03.
+    if (!rec.bind_tx) {
+      const proof = loadOr("evm-proof.json");
+      const delegation = proof?.[name]?.delegation;
+      if (delegation) {
+        const { hashDelegation } = await import("@metamask/smart-accounts-kit/utils");
+        const dhash = hashDelegation(delegation);
+        const r = await write(address, "bind_delegation",
+          [rec.mandate_id, dhash, 84532, delegation.delegator, delegation.delegate], name + ":bind_delegation");
+        rec.bind_tx = r.hash;
+        rec.bind_status = r.tx.statusName ?? String(r.tx.status);
+        rec.delegation_hash = dhash;
+        save("ic-demo.json", out);
+      } else {
+        console.log(name, "no delegation in evidence/evm-proof.json — run scripts/01..03 first to bind one");
+      }
     }
     if (!rec.evidence_tx) {
       const r = await write(address, "submit_evidence",
@@ -150,6 +171,24 @@ if (mode === "schema") {
     rec.verdict_record = typeof verdictRaw === "string" ? JSON.parse(verdictRaw) : verdictRaw;
     console.log(name, "verdict", json(rec.verdict_record));
     save("ic-demo.json", out);
+
+    // Consume the finalized verdict once, anchored to the real Base Sepolia
+    // receipt (redeem for continue, disableDelegation for revoke).
+    if (!rec.execution_tx_hash) {
+      const proof = loadOr("evm-proof.json");
+      const action = rec.verdict_record.verdict === "continue" ? "redeem" : "revoke";
+      const proofTx = name === "happy" ? proof?.happy?.redeemTx : proof?.dispute?.disableTx;
+      if (proofTx && ["continued", "revoked"].includes(rec.verdict_record.status)) {
+        const r = await write(address, "record_execution",
+          [rec.mandate_id, action, proofTx], name + ":record_execution");
+        rec.execution_action = action;
+        rec.execution_record_tx = r.hash;
+        rec.execution_tx_hash = proofTx;
+        save("ic-demo.json", out);
+      } else {
+        console.log(name, "skip record_execution: verdict", rec.verdict_record.status, "or no receipt in evm-proof.json");
+      }
+    }
   }
   const repRaw = await client.readContract({ address, functionName: "get_reputation", args: [AGENT] });
   out.agent_reputation = typeof repRaw === "string" ? JSON.parse(repRaw) : repRaw;
@@ -157,10 +196,10 @@ if (mode === "schema") {
   save("ic-demo.json", out);
   console.log("reputation", json(out.agent_reputation));
 } else if (mode === "read") {
-  const dep = load("ic-deployment.json");
-  const count = await client.readContract({ address: dep.address, functionName: "get_mandate_count", args: [] });
-  console.log("mandate_count", count.toString());
+  const { address } = glDeployment();
+  const count = await client.readContract({ address, functionName: "get_mandate_count", args: [] });
+  console.log("contract", address, "mandate_count", count.toString());
 } else {
-  console.error("usage: deploy|demo|read|schema");
+  console.error("usage: schema|deploy|demo|read");
   process.exit(1);
 }
